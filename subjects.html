@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Subjects</h2>
+
+<!-- ➕ Add Subject -->
+<div class="form-container">
+    <form method="POST" action="/add_subject">
+        <input type="text" name="subject_name" placeholder="Subject Name" required>
+        <button type="submit">Add Subject</button>
+    </form>
+</div>
+
+<!-- 📋 Subject List -->
+<table>
+    <thead>
+        <tr>
+            <th>Subject Name</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for s in subjects %}
+        <tr>
+            <td>
+                <!-- ✏️ Edit Mode -->
+                {% if edit_index == loop.index0 %}
+                <form method="POST" action="/update_subject/{{ loop.index0 }}">
+                    <input type="text" name="new_name" value="{{ s }}" required>
+                    <button type="submit">Save</button>
+                </form>
+                {% else %}
+                    {{ s }}
+                {% endif %}
+            </td>
+
+            <td>
+                {% if edit_index == loop.index0 %}
+                    <a href="/subjects">Cancel</a>
+                {% else %}
+                    <a href="/subjects?edit={{ loop.index0 }}">Edit</a> |
+                    <a href="/delete_subject/{{ loop.index0 }}">Delete</a>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

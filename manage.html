@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Manage Students</h2>
+
+<div class="form-container">
+    <form method="POST" action="/add_student">
+
+        <input type="text" name="name" placeholder="Full Name" required>
+        <input type="text" name="student_id" placeholder="Student ID" required>
+        <input type="text" name="course" placeholder="Course" required>
+
+        <button type="submit">Add Student</button>
+    </form>
+</div>
+
+<table>
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>ID</th>
+            <th>Course</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for s in students %}
+        <tr>
+
+            {% if edit_id == s.id %}
+
+                <td>
+                    <form method="POST" action="/update_student/{{ s.id }}">
+                        <input type="text" name="name" value="{{ s.name }}" required>
+                </td>
+
+                <td>
+                        <input type="text" name="student_id" value="{{ s.id }}" required>
+                </td>
+
+                <td>
+                        <input type="text" name="course" value="{{ s.course }}" required>
+                </td>
+
+                <td>
+                        <button type="submit">Save</button>
+                        </form>
+                        <a href="/manage">Cancel</a>
+                </td>
+
+            {% else %}
+
+                <td>{{ s.name }}</td>
+                <td>{{ s.id }}</td>
+                <td>{{ s.course }}</td>
+
+                <td>
+                    <a href="/manage?edit={{ s.id }}">Edit</a>
+                    |
+                    <a href="/delete/{{ s.id }}" class="delete-btn">Delete</a>
+                </td>
+
+            {% endif %}
+
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

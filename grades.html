@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Grades</h2>
+
+<div class="search-bar">
+    <input type="text" id="searchInput" onkeyup="searchTable()" placeholder="Search student...">
+</div>
+
+<table id="gradesTable">
+
+    <thead>
+        <tr>
+            <th>Student Name</th>
+
+            {% for sub in subjects %}
+                <th>{{ sub }}</th>
+            {% endfor %}
+
+            <th>Average</th>
+            <th>Remarks</th>
+            <th>Save</th>
+        </tr>
+    </thead>
+
+    <tbody>
+    {% for s in students %}
+    {% set g = grades_map.get(s.id) %}
+
+    <tr>
+        <form method="POST" action="/update_grade">
+
+            <td>
+                {{ s.name }}
+                <input type="hidden" name="id" value="{{ s.id }}">
+            </td>
+
+            {% for sub in subjects %}
+            <td>
+                <input type="number"
+                       name="{{ sub }}"
+                       value="{{ g.scores[sub] if g and g.scores and sub in g.scores else 0 }}">
+            </td>
+            {% endfor %}
+
+            <td>
+                {{ g.avg if g else 0 }}
+            </td>
+
+            <td>
+                {% if g %}
+                    {% set remark = g.remarks|lower %}
+
+                    <span class="remarks
+                        {% if remark == 'passed' %}pass
+                        {% elif remark == 'failed' %}fail
+                        {% else %}none
+                        {% endif %}
+                    ">
+                        {{ g.remarks }}
+                    </span>
+                {% else %}
+                    <span class="remarks none">Not graded</span>
+                {% endif %}
+            </td>
+
+            <td>
+                <button type="submit">Save</button>
+            </td>
+
+        </form>
+    </tr>
+    {% endfor %}
+    </tbody>
+
+</table>
+
+<script>
+function searchTable() {
+    let input = document.getElementById("searchInput");
+    let filter = input.value.toLowerCase();
+    let rows = document.querySelectorAll("#gradesTable tbody tr");
+
+    rows.forEach(row => {
+        let text = row.innerText.toLowerCase();
+        row.style.display = text.includes(filter) ? "" : "none";
+    });
+}
+</script>
+
+{% endblock %}

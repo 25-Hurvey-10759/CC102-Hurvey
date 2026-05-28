@@ -1,0 +1,55 @@
+{
+    "students": [
+        {
+            "name": "Hurvey Leeuwenhook Ballelos",
+            "id": "25-00003",
+            "course": "BSIT"
+        },
+        {
+            "name": "Harry Jim Pascua",
+            "id": "25-00001",
+            "course": "BSIT"
+        },
+        {
+            "name": "Ninya Mariz Hernandez",
+            "id": "25-00002",
+            "course": "BSIT"
+        }
+    ],
+    "grades": [
+        {
+            "id": "25-00003",
+            "scores": {
+                "IT": 95,
+                "Math": 98,
+                "Science": 89,
+                "english": 90
+            },
+            "avg": 94.0,
+            "remarks": "Passed"
+        },
+        {
+            "id": "25-00001",
+            "scores": {
+                "IT": 10,
+                "Math": 98,
+                "Science": 90,
+                "english": 95
+            },
+            "avg": 73.25,
+            "remarks": "Failed"
+        },
+        {
+            "id": "25-00002",
+            "scores": {},
+            "avg": 0,
+            "remarks": "Not graded"
+        }
+    ],
+    "subjects": [
+        "IT",
+        "Math",
+        "Science",
+        "english"
+    ]
+}

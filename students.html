@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Students</h2>
+
+<div class="search-bar">
+    <input type="text" id="searchInput" onkeyup="searchTable()" placeholder="Search students...">
+</div>
+
+<table id="studentsTable">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>ID</th>
+            <th>Course</th>
+            <th>Average</th>
+            <th>Remarks</th>
+        </tr>
+    </thead>
+
+    <tbody>
+    {% for s in students %}
+    <tr>
+
+        <td>{{ s.name }}</td>
+        <td>{{ s.id }}</td>
+        <td>{{ s.course }}</td>
+
+        {% set g = grades_map.get(s.id) %}
+
+        <td>
+            {{ g.avg if g else 0 }}
+        </td>
+
+        <td>
+            {% if g %}
+                {% set remark = g.remarks|lower %}
+
+                <span class="remarks {% if remark == 'passed' %}pass{% elif remark == 'failed' %}fail{% else %}none{% endif %}">
+                    {{ g.remarks }}
+                </span>
+            {% else %}
+                <span class="remarks none">Not graded</span>
+            {% endif %}
+        </td>
+
+    </tr>
+    {% endfor %}
+    </tbody>
+
+</table>
+
+<script>
+function searchTable() {
+    let input = document.getElementById("searchInput");
+    let filter = input.value.toLowerCase();
+    let rows = document.querySelectorAll("#studentsTable tbody tr");
+
+    rows.forEach(row => {
+        let text = row.innerText.toLowerCase();
+        row.style.display = text.includes(filter) ? "" : "none";
+    });
+}
+</script>
+
+{% endblock %}
